@@ -1,19 +1,90 @@
-/* внешние границы таблицы серого цвета толщиной 1px */
+/* Базовые сбросы и шрифты */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Шапка сайта */
+header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+header h1 { margin-bottom: 10px; font-size: 1.8em; }
+nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+nav a:hover { color: #3498db; }
+
+/* Основной контент */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Карточки для блоков */
+.card {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.card h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 8px;
+    font-size: 1.3em;
+}
+
+/* Стили для таблиц */
 table {
-    border: 1px solid grey;
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
 }
-/* границы ячеек первого ряда таблицы */
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
 th {
-    border: 1px solid grey;
-    font-size: 250%;
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    font-weight: 600;
 }
-/* границы ячеек тела таблицы */
-td {
-    border: 1px solid grey;
-    font-size: 250%;
+tr:hover { background-color: #f1f1f1; }
+
+/* Информационный блок снизу */
+.info {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-top: 20px;
+    font-style: italic;
 }
-h1 {
-    text-align: center;	
+
+/* Стили для статических страниц (delivery, contacts) */
+.static-content {
+    background: #fff;
+    padding: 30px;
+    max-width: 800px;
+    margin: 30px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
+.static-content h1 { color: #2c3e50; margin-bottom: 15px; }
+.static-content p { margin-bottom: 10px; font-size: 1.05em; }
+.static-content a { color: #3498db; text-decoration: none; }
+.static-content a:hover { text-decoration: underline; }
