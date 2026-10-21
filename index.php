@@ -29,8 +29,6 @@ if ($result_orders && $result_orders->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <title>Маркетплейс - Главная</title>
-    <!-- Подключаем наш CSS -->
-    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <header>
@@ -44,7 +42,7 @@ if ($result_orders && $result_orders->num_rows > 0) {
 
     <main>
         <section class="card">
-            <h2>Наши покупатели (Динамические данные из MySQL)</h2>
+            <h2>Наши покупатели</h2>
             <table>
                 <thead>
                     <tr><th>ID</th><th>Имя</th><th>Email</th></tr>
@@ -80,8 +78,6 @@ if ($result_orders && $result_orders->num_rows > 0) {
                 </tbody>
             </table>
         </section>
-
-        <p class="info">✅ Эта страница успешно обработана стеком: Nginx -> Apache -> PHP -> MySQL</p>
     </main>
 </body>
 </html>
