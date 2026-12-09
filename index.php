@@ -56,6 +56,7 @@ $t = $translations[$lang] ?? $translations['ru'];
             <a href="/files.php"><?= $t['my_files'] ?></a>
             <a href="/delivery.html">Доставка</a>
             <a href="/contacts.html">Контакты</a>
+            <a href="/statistics.pgp">Статистика</a>
         </nav>
     </header>
 

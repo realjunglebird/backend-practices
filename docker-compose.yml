@@ -1,30 +1,36 @@
 services:
-  # Контейнер обратного прокси (NGINX)
   nginx:
     build: ./nginx
     ports:
-      - "8080:80" # Внешний порт 8080 маппим на внутренний 80 Nginx
+      - "8080:80"
     depends_on:
       - web
     networks:
       - app-network
 
-  # Контейнер веб-сервера (Apache + PHP)
   web:
     build: .
-    # Убираем проброс портов наружу, так как теперь мы заходим через Nginx
     expose:
       - "80"
     volumes:
-      # Монтируем текущую папку для динамических PHP файлов
-      - ./:/var/www/html
+      # Монтируем только нужные файлы, а vendor оставляем из образа
+      - ./index.php:/var/www/html/index.php
+      - ./style.css:/var/www/html/style.css
+      - ./db.php:/var/www/html/db.php
+      - ./statistics.php:/var/www/html/statistics.php
+      - ./upload.php:/var/www/html/upload.php
+      - ./files.php:/var/www/html/files.php
+      - ./download.php:/var/www/html/download.php
+      - ./includes:/var/www/html/includes
+      - ./src:/var/www/html/src
+      - ./uploads:/var/www/html/uploads
+      - ./charts:/var/www/html/charts
     depends_on:
       db:
         condition: service_healthy
     networks:
       - app-network
 
-  # Контейнер базы данных (MySQL)
   db:
     image: mysql:8.4
     environment:
