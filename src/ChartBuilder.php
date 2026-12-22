@@ -20,7 +20,7 @@ class ChartBuilder
         $this->data  = $data;
         $this->title = $title;
         $this->type  = $type;
-        $this->watermarkText = 'Marketplace 2026 - Student Project';
+        $this->watermarkText = 'Сазонов Егор Сергеевич, ИКБО-23-24';
         $this->font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
     }
 
@@ -83,15 +83,31 @@ class ChartBuilder
         $this->apply($plot, 'SetImageBorderType', ['plain']);
         $this->apply($plot, 'SetBackgroundColor', ['white']);
 
-        if ($this->type === 'pie') {
-            $this->apply($plot, 'SetDataColors', [['blue', 'green', 'red', 'orange', 'magenta', 'cyan']]);
-            $this->apply($plot, 'SetShading', [0]);
-        } else {
-            $this->apply($plot, 'SetDataColors', [['blue']]);
-            $this->apply($plot, 'SetXDataLabelAngle', [90]);
-            if ($this->type === 'lines') {
+        switch ($this->type) {
+            case 'area':
+            case 'squared':
+                $this->apply($plot, 'SetDataColors', [[[46, 204, 113]]]);   // зелёная заливка
                 $this->apply($plot, 'SetLineWidths', [2]);
-            }
+                $this->apply($plot, 'SetXDataLabelAngle', [90]);
+                break;
+
+            case 'points':
+                $this->apply($plot, 'SetDataColors', [[[231, 76, 60]]]);    // красные маркеры
+                $this->apply($plot, 'SetPointShapes', ['diamond']);
+                $this->apply($plot, 'SetPointSizes', [10]);
+                $this->apply($plot, 'SetXDataLabelAngle', [90]);
+                break;
+
+            case 'lines':
+                $this->apply($plot, 'SetDataColors', [[[52, 152, 219]]]);   // синяя линия
+                $this->apply($plot, 'SetLineWidths', [2]);
+                $this->apply($plot, 'SetXDataLabelAngle', [90]);
+                break;
+
+            default: // bars и прочие
+                $this->apply($plot, 'SetDataColors', [[[52, 152, 219]]]);
+                $this->apply($plot, 'SetXDataLabelAngle', [90]);
+                break;
         }
 
         // Deprecated-сообщения PHP 8.4 не должны попасть в буфер с PNG
