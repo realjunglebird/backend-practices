@@ -24,7 +24,6 @@ class ChartBuilder
         $this->font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
     }
 
-    /** В v8 класс лежит в namespace Phplot\Phplot, в старых версиях — глобальный PHPlot */
     private function resolvePlotClass(): string
     {
         foreach (['\\Phplot\\Phplot\\phplot', '\\Phplot\\Phplot\\PHPlot', '\\phplot', '\\PHPlot'] as $c) {

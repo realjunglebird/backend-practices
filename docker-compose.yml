@@ -12,17 +12,22 @@ services:
     build: .
     expose:
       - "80"
+    environment:
+      DB_HOST: db
+      DB_NAME: appDB
+      DB_USER: user
+      DB_PASSWORD: password
     volumes:
-      # Монтируем только нужные файлы, а vendor оставляем из образа
+      - ./bootstrap.php:/var/www/html/bootstrap.php
       - ./index.php:/var/www/html/index.php
-      - ./style.css:/var/www/html/style.css
-      - ./db.php:/var/www/html/db.php
       - ./statistics.php:/var/www/html/statistics.php
       - ./upload.php:/var/www/html/upload.php
       - ./files.php:/var/www/html/files.php
       - ./download.php:/var/www/html/download.php
-      - ./includes:/var/www/html/includes
+      - ./style.css:/var/www/html/style.css
       - ./src:/var/www/html/src
+      - ./templates:/var/www/html/templates
+      - ./tests:/var/www/html/tests
       - ./uploads:/var/www/html/uploads
       - ./charts:/var/www/html/charts
     depends_on:

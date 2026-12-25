@@ -12,9 +12,6 @@ class FixtureGenerator {
         $this->faker = FakerFactory::create('ru_RU');
     }
 
-    /**
-     * Генерирует 50+ фикстур заказов с 5+ полями
-     */
     public function generateOrders($count = 60) {
         $products = ['Ноутбук', 'Смартфон', 'Планшет', 'Наушники', 'Монитор',
                      'Клавиатура', 'Мышь', 'Веб-камера', 'Колонки', 'Роутер'];
